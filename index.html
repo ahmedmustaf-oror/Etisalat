@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OROR TWIST SYSTEM</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #0f0f1a 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(20, 20, 35, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            border-radius: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-bottom: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        .logo {
+            font-size: 48px;
+            animation: pulse 2s infinite;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* User Card */
+        .user-card {
+            padding: 20px;
+            margin: 20px;
+            text-align: center;
+        }
+
+        .user-avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 15px;
+        }
+
+        .user-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .user-status.active {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .user-status.inactive {
+            background: rgba(107, 114, 128, 0.2);
+            color: #9ca3af;
+        }
+
+        /* Balance Card */
+        .balance-card {
+            text-align: center;
+            padding: 30px;
+            margin: 20px;
+        }
+
+        .balance-amount {
+            font-size: 56px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .balance-progress {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #fbbf24, #f59e0b);
+            border-radius: 10px;
+            transition: width 0.5s;
+            width: 0%;
+        }
+
+        /* Buttons */
+        .btn-primary, .btn-neon {
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #7c3aed;
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: #7c3aed;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            color: #fff;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* Input */
+        .input-modern {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 15px;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .input-modern:focus {
+            outline: none;
+            border-color: #7c3aed;
+        }
+
+        /* Actions Grid */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px;
+        }
+
+        .action-btn {
+            background: rgba(124, 58, 237, 0.15);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background: rgba(124, 58, 237, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .action-btn i {
+            font-size: 24px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Packages */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px;
+        }
+
+        .package-card {
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3);
+        }
+
+        .package-icon {
+            font-size: 32px;
+            color: #a855f7;
+            margin-bottom: 10px;
+        }
+
+        .package-cost {
+            color: #fbbf24;
+            font-size: 14px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-container {
+            width: 90%;
+            max-width: 400px;
+            padding: 25px;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            z-index: 1100;
+        }
+
+        .toast-notification {
+            background: #1a1a2e;
+            border-right: 4px solid #7c3aed;
+            padding: 12px 16px;
+            margin-top: 8px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast-notification.success { border-right-color: #10b981; }
+        .toast-notification.error { border-right-color: #ef4444; }
+        .toast-notification.warning { border-right-color: #f59e0b; }
+
+        /* Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(124, 58, 237, 0.3);
+            border-top-color: #7c3aed;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .mt-2 {
+            margin-top: 10px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .sessions-list {
+            margin: 20px;
+        }
+
+        .session-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">🌀</div>
+    <div class="logo-text">OROR <span style="color:#a855f7">TWIST</span></div>
+    <p style="font-size: 12px; opacity: 0.7;">نظام إدارة حسابات Twist MENA</p>
+</div>
+
+<div class="container">
+    <!-- User Info Card -->
+    <div class="user-card glass" id="userCard">
+        <div class="user-avatar">
+            <i class="fas fa-user-astronaut"></i>
+        </div>
+        <h3 id="userPhoneDisplay">غير مسجل</h3>
+        <div class="user-status inactive" id="userStatusDisplay">
+            <i class="fas fa-circle" style="font-size: 8px;"></i> غير متصل
+        </div>
+    </div>
+
+    <!-- Balance Card -->
+    <div class="balance-card glass" id="balanceCard">
+        <i class="fas fa-coins" style="font-size: 40px; color: #fbbf24;"></i>
+        <div class="balance-amount" id="balanceAmount">0</div>
+        <div>كوينز متاحة</div>
+        <div class="balance-progress">
+            <div class="progress-bar" id="balanceProgress"></div>
+        </div>
+        <div style="font-size: 12px; opacity: 0.6;">الحد الأدنى للسحب: 100 كوينز</div>
+    </div>
+
+    <!-- Actions Grid -->
+    <div class="actions-grid">
+        <div class="action-btn" onclick="showLoginModal()">
+            <i class="fas fa-sign-in-alt"></i>
+            <span>تسجيل دخول</span>
+        </div>
+        <div class="action-btn" onclick="refreshBalance()">
+            <i class="fas fa-coins"></i>
+            <span>تحديث الرصيد</span>
+        </div>
+        <div class="action-btn" onclick="completeAllTasks()">
+            <i class="fas fa-tasks"></i>
+            <span>إنجاز المهام</span>
+        </div>
+        <div class="action-btn" onclick="showSessions()">
+            <i class="fas fa-layer-group"></i>
+            <span>الجلسات</span>
+        </div>
+    </div>
+
+    <!-- Packages Section -->
+    <div class="glass" style="padding: 20px; margin: 0 0 20px 0;">
+        <h4 style="text-align: center; margin-bottom: 15px;"><i class="fas fa-gift"></i> باقات السحب</h4>
+        <div class="packages-grid">
+            <div class="package-card glass" onclick="redeemPackage('EAND_50_UNITS_ID_9', 100, '50 وحدة')">
+                <div class="package-icon"><i class="fas fa-bolt"></i></div>
+                <div><strong>50 وحدة</strong></div>
+                <div class="package-cost">100 كوينز</div>
+            </div>
+            <div class="package-card glass" onclick="redeemPackage('EAND_100_UNITS_ID_10', 200, '100 وحدة')">
+                <div class="package-icon"><i class="fas fa-bolt"></i></div>
+                <div><strong>100 وحدة</strong></div>
+                <div class="package-cost">200 كوينز</div>
+            </div>
+            <div class="package-card glass" onclick="redeemPackage('EAND_150_UNITS_ID_11', 300, '150 وحدة')">
+                <div class="package-icon"><i class="fas fa-bolt"></i></div>
+                <div><strong>150 وحدة</strong></div>
+                <div class="package-cost">300 كوينز</div>
+            </div>
+            <div class="package-card glass" onclick="redeemPackage('EAND_300_UNITS_ID_12', 600, '300 وحدة')">
+                <div class="package-icon"><i class="fas fa-bolt"></i></div>
+                <div><strong>300 وحدة</strong></div>
+                <div class="package-cost">600 كوينز</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="loginModal">
+    <div class="modal-container glass">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+            <h3><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</h3>
+            <button onclick="closeLoginModal()" style="background: none; border: none; color: #fff; font-size: 24px; cursor: pointer;">&times;</button>
+        </div>
+        <div id="loginStep">
+            <input type="tel" id="phoneInput" class="input-modern" placeholder="رقم الهاتف (مثال: 01021520331)">
+            <button class="btn-primary" onclick="sendOTP()">إرسال الكود</button>
+        </div>
+        <div id="codeStep" style="display: none;">
+            <input type="text" id="codeInput" class="input-modern" placeholder="كود التحقق" maxlength="6">
+            <button class="btn-primary" onclick="verifyOTP()">تحقق وتسجيل الدخول</button>
+            <button class="btn-outline mt-2" onclick="resendOTP()">إعادة إرسال الكود</button>
+        </div>
+        <div id="modalLoading" style="display: none; text-align: center;">
+            <div class="spinner"></div>
+            <p>جاري المعالجة...</p>
+        </div>
+    </div>
+</div>
+
+<!-- Sessions Modal -->
+<div class="modal-overlay" id="sessionsModal">
+    <div class="modal-container glass">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+            <h3><i class="fas fa-layer-group"></i> الجلسات المحفوظة</h3>
+            <button onclick="closeSessionsModal()" style="background: none; border: none; color: #fff; font-size: 24px; cursor: pointer;">&times;</button>
+        </div>
+        <div id="sessionsList"></div>
+        <button class="btn-outline mt-2" onclick="clearAllSessions()">مسح جميع الجلسات</button>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ==============================================
+// الإعدادات
+// ==============================================
+const API_URL = 'https://twist-proxy.vercel.app'; // 🔁 رابط الـ Proxy الخاص بك
+
+// متغيرات الجلسة
+let currentToken = localStorage.getItem('oror_token');
+let currentPhone = localStorage.getItem('oror_phone');
+
+// ==============================================
+// دوال عامة
+// ==============================================
+function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.className = `toast-notification ${type}`;
+    toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i><span>${message}</span>`;
+    document.getElementById('toastContainer').appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+function updateUI() {
+    if (currentToken && currentPhone) {
+        document.getElementById('userPhoneDisplay').innerText = currentPhone;
+        document.getElementById('userStatusDisplay').innerHTML = '<i class="fas fa-circle" style="font-size: 8px;"></i> متصل';
+        document.getElementById('userStatusDisplay').className = 'user-status active';
+    } else {
+        document.getElementById('userPhoneDisplay').innerText = 'غير مسجل';
+        document.getElementById('userStatusDisplay').innerHTML = '<i class="fas fa-circle" style="font-size: 8px;"></i> غير متصل';
+        document.getElementById('userStatusDisplay').className = 'user-status inactive';
+    }
+}
+
+function showModalLoading(show) {
+    document.getElementById('loginStep').style.display = show ? 'none' : 'block';
+    document.getElementById('codeStep').style.display = 'none';
+    document.getElementById('modalLoading').style.display = show ? 'block' : 'none';
+}
+
+function showLoginModal() {
+    document.getElementById('loginModal').classList.add('active');
+    document.getElementById('phoneInput').value = '';
+    document.getElementById('codeInput').value = '';
+    document.getElementById('loginStep').style.display = 'block';
+    document.getElementById('codeStep').style.display = 'none';
+}
+
+function closeLoginModal() {
+    document.getElementById('loginModal').classList.remove('active');
+}
+
+function showSessions() {
+    loadSessionsList();
+    document.getElementById('sessionsModal').classList.add('active');
+}
+
+function closeSessionsModal() {
+    document.getElementById('sessionsModal').classList.remove('active');
+}
+
+// ==============================================
+// دوال OTP
+// ==============================================
+let pendingPhone = '';
+
+function sendOTP() {
+    let phone = document.getElementById('phoneInput').value.trim();
+    if (!phone) {
+        showToast('الرجاء إدخال رقم الهاتف', 'error');
+        return;
+    }
+    pendingPhone = phone;
+    
+    showModalLoading(true);
+    
+    fetch(`${API_URL}/send_otp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: phone })
+    })
+    .then(res => res.json())
+    .then(data => {
+        showModalLoading(false);
+        if (data.success) {
+            showToast(data.message, 'success');
+            document.getElementById('loginStep').style.display = 'none';
+            document.getElementById('codeStep').style.display = 'block';
+        } else {
+            showToast(data.message, 'error');
+        }
+    })
+    .catch(err => {
+        showModalLoading(false);
+        showToast('خطأ في الاتصال: ' + err.message, 'error');
+    });
+}
+
+function verifyOTP() {
+    let code = document.getElementById('codeInput').value.trim();
+    if (!code) {
+        showToast('الرجاء إدخال الكود', 'error');
+        return;
+    }
+    
+    showModalLoading(true);
+    
+    fetch(`${API_URL}/verify_otp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: pendingPhone, code: code })
+    })
+    .then(res => res.json())
+    .then(data => {
+        showModalLoading(false);
+        if (data.success) {
+            currentToken = data.token;
+            currentPhone = pendingPhone;
+            
+            localStorage.setItem('oror_token', currentToken);
+            localStorage.setItem('oror_phone', currentPhone);
+            
+            // حفظ الجلسة
+            let sessions = JSON.parse(localStorage.getItem('oror_sessions') || '[]');
+            if (!sessions.find(s => s.phone === currentPhone)) {
+                sessions.push({
+                    phone: currentPhone,
+                    token: currentToken,
+                    balance: 0,
+                    date: new Date().toISOString()
+                });
+                localStorage.setItem('oror_sessions', JSON.stringify(sessions));
+            }
+            
+            showToast(data.message, 'success');
+            closeLoginModal();
+            updateUI();
+            refreshBalance();
+        } else {
+            showToast(data.message, 'error');
+        }
+    })
+    .catch(err => {
+        showModalLoading(false);
+        showToast('خطأ في التحقق: ' + err.message, 'error');
+    });
+}
+
+function resendOTP() {
+    sendOTP();
+}
+
+// ==============================================
+// دوال الرصيد والمهام
+// ==============================================
+function refreshBalance() {
+    if (!currentToken) {
+        showToast('الرجاء تسجيل الدخول أولاً', 'warning');
+        return;
+    }
+    
+    fetch(`${API_URL}/get_balance`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: currentToken })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            let balance = data.balance;
+            document.getElementById('balanceAmount').innerText = balance;
+            let progress = Math.min((balance / 600) * 100, 100);
+            document.getElementById('balanceProgress').style.width = progress + '%';
+            
+            // تحديث الرصيد في الجلسات
+            let sessions = JSON.parse(localStorage.getItem('oror_sessions') || '[]');
+            let session = sessions.find(s => s.phone === currentPhone);
+            if (session) {
+                session.balance = balance;
+                localStorage.setItem('oror_sessions', JSON.stringify(sessions));
+            }
+            
+            showToast(`الرصيد: ${balance} كوينز`, 'info');
+        } else if (data.logout) {
+            showToast('انتهت صلاحية التوكن، الرجاء تسجيل الدخول مرة أخرى', 'warning');
+            logout();
+        } else {
+            showToast(data.message || 'خطأ في جلب الرصيد', 'error');
+        }
+    })
+    .catch(err => {
+        showToast('خطأ في الاتصال: ' + err.message, 'error');
+    });
+}
+
+function completeAllTasks() {
+    if (!currentToken) {
+        showToast('الرجاء تسجيل الدخول أولاً', 'warning');
+        return;
+    }
+    
+    showToast('جاري إنجاز المهام...', 'info');
+    
+    fetch(`${API_URL}/complete_tasks`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: currentToken })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            showToast(data.message, 'success');
+            refreshBalance();
+        } else {
+            showToast(data.message || 'حدث خطأ', 'error');
+        }
+    })
+    .catch(err => {
+        showToast('خطأ: ' + err.message, 'error');
+    });
+}
+
+// ==============================================
+// دوال السحب
+// ==============================================
+function redeemPackage(packageId, cost, packageName) {
+    if (!currentToken) {
+        showToast('الرجاء تسجيل الدخول أولاً', 'warning');
+        return;
+    }
+    
+    Swal.fire({
+        title: 'تأكيد السحب',
+        html: `هل أنت متأكد من سحب <strong>${packageName}</strong> بـ <strong>${cost}</strong> كوينز؟`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'نعم، سحب',
+        cancelButtonText: 'إلغاء',
+        background: '#1a1a2e',
+        color: '#fff'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            fetch(`${API_URL}/redeem`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ token: currentToken, package_id: packageId })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showToast(data.message, 'success');
+                    refreshBalance();
+                } else {
+                    showToast(data.message || 'فشل السحب', 'error');
+                }
+            })
+            .catch(err => {
+                showToast('خطأ: ' + err.message, 'error');
+            });
+        }
+    });
+}
+
+// ==============================================
+// دوال إدارة الجلسات
+// ==============================================
+function loadSessionsList() {
+    let sessions = JSON.parse(localStorage.getItem('oror_sessions') || '[]');
+    let html = '';
+    
+    if (sessions.length === 0) {
+        html = '<div class="text-center" style="padding: 30px;"><i class="fas fa-folder-open fa-3x"></i><p>لا توجد جلسات محفوظة</p></div>';
+    } else {
+        sessions.forEach(s => {
+            let isActive = (s.phone === currentPhone);
+            html += `
+                <div class="session-item glass" style="margin-bottom: 10px;">
+                    <div>
+                        <div><i class="fas fa-phone"></i> ${s.phone}</div>
+                        <div><i class="fas fa-coins"></i> ${s.balance || 0} كوينز</div>
+                    </div>
+                    <div>
+                        ${!isActive ? `<button class="btn-outline" style="padding: 5px 10px; margin-left: 5px;" onclick="switchToSession('${s.phone}')">تبديل</button>` : '<span style="color:#10b981;">✓ نشط</span>'}
+                        <button class="btn-outline" style="padding: 5px 10px; background: rgba(220,38,38,0.2); border-color: #dc2626;" onclick="deleteSession('${s.phone}')">حذف</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+    
+    document.getElementById('sessionsList').innerHTML = html;
+}
+
+function switchToSession(phone) {
+    let sessions = JSON.parse(localStorage.getItem('oror_sessions') || '[]');
+    let session = sessions.find(s => s.phone === phone);
+    
+    if (session) {
+        currentToken = session.token;
+        currentPhone = session.phone;
+        
+        localStorage.setItem('oror_token', currentToken);
+        localStorage.setItem('oror_phone', currentPhone);
+        
+        updateUI();
+        refreshBalance();
+        loadSessionsList();
+        closeSessionsModal();
+        showToast(`تم التبديل إلى ${phone}`, 'success');
+    }
+}
+
+function deleteSession(phone) {
+    Swal.fire({
+        title: 'تأكيد الحذف',
+        text: `هل أنت متأكد من حذف جلسة ${phone}؟`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'نعم، حذف',
+        cancelButtonText: 'إلغاء',
+        background: '#1a1a2e',
+        color: '#fff'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            let sessions = JSON.parse(localStorage.getItem('oror_sessions') || '[]');
+            sessions = sessions.filter(s => s.phone !== phone);
+            localStorage.setItem('oror_sessions', JSON.stringify(sessions));
+            
+            if (phone === currentPhone) {
+                logout();
+            } else {
+                loadSessionsList();
+                showToast('تم حذف الجلسة', 'success');
+            }
+        }
+    });
+}
+
+function clearAllSessions() {
+    Swal.fire({
+        title: 'تأكيد مسح الكل',
+        text: 'هل أنت متأكد من مسح جميع الجلسات؟',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'نعم، مسح الكل',
+        cancelButtonText: 'إلغاء',
+        background: '#1a1a2e',
+        color: '#fff'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            localStorage.removeItem('oror_sessions');
+            logout();
+            closeSessionsModal();
+            showToast('تم مسح جميع الجلسات', 'success');
+        }
+    });
+}
+
+function logout() {
+    currentToken = null;
+    currentPhone = null;
+    localStorage.removeItem('oror_token');
+    localStorage.removeItem('oror_phone');
+    updateUI();
+    document.getElementById('balanceAmount').innerText = '0';
+    document.getElementById('balanceProgress').style.width = '0%';
+    showToast('تم تسجيل الخروج', 'info');
+}
+
+// ==============================================
+// تهيئة الصفحة
+// ==============================================
+updateUI();
+if (currentToken) refreshBalance();
+
+// تحديث يدوي
+window.refreshBalance = refreshBalance;
+window.completeAllTasks = completeAllTasks;
+window.redeemPackage = redeemPackage;
+window.showLoginModal = showLoginModal;
+window.closeLoginModal = closeLoginModal;
+window.showSessions = showSessions;
+window.closeSessionsModal = closeSessionsModal;
+window.sendOTP = sendOTP;
+window.verifyOTP = verifyOTP;
+window.resendOTP = resendOTP;
+window.switchToSession = switchToSession;
+window.deleteSession = deleteSession;
+window.clearAllSessions = clearAllSessions;
+window.logout = logout;
+</script>
+</body>
+</html>
